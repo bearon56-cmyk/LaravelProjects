@@ -13,7 +13,9 @@
 
 }
 
-
+@theme{
+    --color-brown : #FBAD60
+}
 
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,

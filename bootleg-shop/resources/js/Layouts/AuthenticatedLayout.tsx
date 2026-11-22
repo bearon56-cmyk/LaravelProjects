@@ -9,14 +9,16 @@ import logo from '../../assets/image/24_crown_e-Photoroom.png'
 export default function Authenticated({
     header,
     children,
-}: PropsWithChildren<{ header?: ReactNode }>) {
+    askCheckoutProp,
+    buyProcessProp
+}: PropsWithChildren<{ header?: ReactNode, askCheckoutProp?: boolean, buyProcessProp? : boolean }>,   ) {
     const user = usePage().props.auth.user;
 
     const [showingNavigationDropdown, setShowingNavigationDropdown] =
         useState(false);
 
     return (
-        <div className="min-h-screen bg-mist-700 font-sans">
+        <div className={`min-h-screen bg-mist-700 font-sans ${askCheckoutProp && 'blur-xl' } ${buyProcessProp && 'blur-xl' }`} >
             <nav className="border-b border-gray-100 bg-mist-100 border-b-black py-2">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex h-16 justify-between">

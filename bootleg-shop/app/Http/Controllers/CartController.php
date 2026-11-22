@@ -5,7 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCartRequest;
 use App\Http\Requests\UpdateCartRequest;
 use App\Models\Cart;
+use App\Models\Product;
+use Illuminate\Foundation\Auth\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class CartController extends Controller
@@ -16,10 +20,9 @@ class CartController extends Controller
 
         public function index(Request $request)
     {
-        $products = $request->user()->carts()->get();
 
         return Inertia::render('Cart', [
-            'products' => $products,
+            'carts' => Auth::user()->carts,
         ]);
     }
 
@@ -34,9 +37,18 @@ class CartController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreCartRequest $request)
+    public function store(StoreCartRequest $request, Product $product)
     {
-        //
+        $user = Auth::user();
+        if ($user->carts()->wherePivot('product_id', $product->id)->exists()) {
+            $user->carts()->updateExistingPivot($product->id, [
+                'quantity' => DB::raw('quantity + 1')
+            ]);
+        }
+        else{
+            $user->carts()->attach($product->id, ['quantity'=> 1]);
+        }
+        return back();
     }
 
     /**
@@ -66,8 +78,9 @@ class CartController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Cart $cart)
+    public function destroy(StoreCartRequest $request)
     {
-        //
+        $request->user()->cart()->detach($request->product);
+        return back();
     }
 }

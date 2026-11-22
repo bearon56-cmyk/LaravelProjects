@@ -26,9 +26,10 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/buyPage/{id}', [BuyController::class, 'index']);
-    Route::get('/cart', [CartController::class, 'index'])->name('cart');
 
+    Route::get('/cart', [CartController::class, 'index'])->name('cart');
+    Route::post('/cart/{product}', [CartController::class, 'store'])->name('cart.store');
+    Route::delete('/cart/{product}/delete', [CartController::class, 'destroy'])->name('cart.destroy');
 });
 
 require __DIR__.'/auth.php';

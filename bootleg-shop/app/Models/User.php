@@ -37,6 +37,6 @@ class User extends Authenticatable
     }
     public function carts(): BelongsToMany
     {
-        return $this->belongsToMany(Product::class, 'carts')->withTimestamps();
+        return $this->belongsToMany(Product::class, 'carts')->withPivot('id', 'quantity')->withTimestamps();
     }
 }
