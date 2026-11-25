@@ -3,6 +3,7 @@ import {Head} from "@inertiajs/react";
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 
 interface carts {
+    id: number
     pivot:{
         id : number
         quantity : number
@@ -50,6 +51,7 @@ export default function({ carts }:cartsProps){
                                             <p>{cart.title}</p>
                                             <p className="text-mist-500">{cart.price}$ Each</p>
                                             <p>X{cart.pivot.quantity}</p>
+                                            <button onClick={()=>{router.delete(`/cart/${cart.id}/delete`), console.log(cart.pivot.id)}} className="bg-red-500 max-w-30 p-1">Take out of cart</button>
                                         </div>
 
                                     </div>

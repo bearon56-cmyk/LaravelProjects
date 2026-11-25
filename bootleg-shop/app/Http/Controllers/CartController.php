@@ -80,7 +80,20 @@ class CartController extends Controller
      */
     public function destroy(StoreCartRequest $request)
     {
-        $request->user()->cart()->detach($request->product);
+        $user = Auth::user();
+        $productId = $request->product;
+        $cartProductPivot= $user->carts()->wherePivot('product_id', $productId)->first();
+
+        if($cartProductPivot){
+            if($cartProductPivot->pivot->quantity > 1){
+                $user->carts()->updateExistingPivot($productId, [
+                    'quantity' => DB::raw('quantity - 1')
+                ]);
+
+            } else{
+                $user->carts()->detach($productId);
+            };
+        }
         return back();
     }
 }
