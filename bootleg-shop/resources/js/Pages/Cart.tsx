@@ -63,7 +63,7 @@ export default function({ carts }:cartsProps){
                             <p>Items ({totalItem})</p>
                             <div className="w-[90%] h-px bg-black"></div>
                             <div className="flex justify-between font-bold text-xl">
-                                <p>Total : </p><span className="self-end">{cleantotalPrice}</span>
+                                <p>Total : </p><span className="self-end">{cleantotalPrice}$</span>
                             </div>
                             <button className="bg-brown p-2">Checkout</button>
                             <button className="text-sm text-mist-600" onClick={()=>{router.get('/dashboard')}}>Keep shopping</button>

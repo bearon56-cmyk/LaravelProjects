@@ -4,6 +4,7 @@ use App\Http\Controllers\BuyController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\WishlistItemController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -30,6 +31,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/cart', [CartController::class, 'index'])->name('cart');
     Route::post('/cart/{product}', [CartController::class, 'store'])->name('cart.store');
     Route::delete('/cart/{product}/delete', [CartController::class, 'destroy'])->name('cart.destroy');
+
+    Route::get('wishlist', [WishlistItemController::class, 'index'])->name('wishlist');
+    Route::post('wishlist/{product}', [WishlistItemController::class, 'store'])->name('wishlist.store');
 });
 
 require __DIR__.'/auth.php';

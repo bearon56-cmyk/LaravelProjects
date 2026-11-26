@@ -63,13 +63,13 @@ export default function Dashboard({products} : DashboardProps) {
                 {products.map((product)=>(
                     <div key={product.id} className='relative z-99 bg-linear-to-tl hover:bg-mist-200 bg-gray-300  transition-all ease-out hover duration-300 flex items-center border shadow-lg flex-col p-2 justify-around'>
                         <p className='text-xs self-start'>{product.category}</p>
-                        <img className='size-50' loading='lazy' src={product.image} alt="" />
+                        <img className='size-30' loading='lazy' src={product.image} alt="" />
                         <p className='font-extrabold text-gray-600 text-xs'>{product.description}</p>
                         <p className=' self-start ml-3 my-2 bg-black text-white p-1'>{product.price}$</p>
                         <div className='font-extrabold' key={product.id}>{product.title}</div>
 
                         <div className='self-end mr-3 flex gap-2'>
-                            <Link className='p-1 text-white bg-green-500'>Add to wishlist</Link>
+                            <Link method='post' href={`wishlist/${product.id}`} className='p-1 text-white bg-green-500'>Add to wishlist</Link>
                             <button disabled={buyProcess} className='p-1 text-white bg-green-500' onClick={()=>{
                                 setAskCheckout(true)
                                 setCurrentId(product.id)
